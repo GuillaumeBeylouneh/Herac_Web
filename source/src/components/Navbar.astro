@@ -19,13 +19,13 @@ const links = [
     <ul class="hidden md:flex items-center gap-6 text-sm font-medium">
       {links.map(link => (
         <li>
-          <a href={link.href} class="text-gray-300 hover:text-herac-red transition-colors uppercase tracking-wider text-xs">
+          <a href={`${base}/${link.href}`} class="text-gray-300 hover:text-herac-red transition-colors uppercase tracking-wider text-xs">
             {link.label}
           </a>
         </li>
       ))}
     </ul>
-    <a href="#contact" class="hidden md:block bg-herac-red text-white px-4 py-2 text-xs uppercase tracking-wider font-bold hover:bg-red-700 transition-colors">
+    <a href={`${base}/#contact`} class="hidden md:block bg-herac-red text-white px-4 py-2 text-xs uppercase tracking-wider font-bold hover:bg-red-700 transition-colors">
       Nous contacter
     </a>
     <button id="menu-toggle" class="md:hidden text-white p-2" aria-label="Menu">
@@ -38,14 +38,14 @@ const links = [
     <ul class="flex flex-col py-4">
       {links.map(link => (
         <li>
-          <a href={link.href} class="block px-6 py-3 text-gray-300 hover:text-herac-red hover:bg-herac-gray transition-colors uppercase tracking-wider text-sm menu-close">
+          <a href={`${base}/${link.href}`} class="block px-6 py-3 text-gray-300 hover:text-herac-red hover:bg-herac-gray transition-colors uppercase tracking-wider text-sm menu-close">
             {link.label}
           </a>
         </li>
       ))}
     </ul>
     <div class="px-6 pb-4">
-      <a href="#contact" class="block w-full text-center bg-herac-red text-white px-4 py-3 text-xs uppercase tracking-wider font-bold hover:bg-red-700 transition-colors menu-close">
+      <a href={`${base}/#contact`} class="block w-full text-center bg-herac-red text-white px-4 py-3 text-xs uppercase tracking-wider font-bold hover:bg-red-700 transition-colors menu-close">
         Nous contacter
       </a>
     </div>
