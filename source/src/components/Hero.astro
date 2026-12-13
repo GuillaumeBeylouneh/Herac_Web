@@ -1,13 +1,21 @@
 ---
+import { Image } from 'astro:assets';
+import heroAction from '../assets/photos/hero-action.jpg';
+
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
 <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
   <div class="absolute inset-0">
-    <img
-      src={`${base}/photos/hero-action.jpg`}
+    <Image
+      src={heroAction}
       alt="HERAC en action"
       class="w-full h-full object-cover object-top opacity-40"
+      width={1280}
+      widths={[640, 960, 1280, 1700, 1920, 2560]}
+      quality={60}
+      sizes="(max-aspect-ratio: 2/3) 67vh, 100vw"
+      loading="eager"
       fetchpriority="high"
     />
     <div class="absolute inset-0 bg-gradient-to-b from-herac-dark/60 via-transparent to-herac-dark"></div>

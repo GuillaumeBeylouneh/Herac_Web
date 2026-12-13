@@ -1,11 +1,15 @@
 ---
+import { Image } from 'astro:assets';
+import julienPortrait from '../assets/photos/julien-portrait.jpg';
+import luciePortrait from '../assets/photos/lucie-portrait.jpg';
+
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const members = [
   {
     name: 'Julien CHEVALIER',
     role: 'Président',
-    photo: `${base}/photos/julien-portrait.jpg`,
+    photo: julienPortrait,
     objectPosition: 'object-top',
     tags: ['Officier de police nationale', 'Sapeur-pompier volontaire', '25 ans de coaching sportif'],
     services: 'Coaching sportif : préparation physique, renforcement, dépassement de soi',
@@ -13,7 +17,7 @@ const members = [
   {
     name: 'Lucie BEYLOUNEH',
     role: 'Trésorière',
-    photo: `${base}/photos/lucie-portrait.jpg`,
+    photo: luciePortrait,
     objectPosition: 'object-top',
     tags: ['Officier de police nationale', 'Réserviste Armée de Terre (caporale-chef, chef de groupe)', 'Diplômée PSC1, SC1, PSE-1 et PSE-2'],
     services: 'Formatrice secourisme : PSC1, SC1, PSE-1, PSE-2',
@@ -34,8 +38,11 @@ const members = [
         <div class="bg-herac-gray overflow-hidden group">
           <div class="relative h-80 overflow-hidden">
             {member.photo ? (
-              <img
+              <Image
                 src={member.photo}
+                width={600}
+                widths={[400, 600, 800, 1200]}
+                sizes="(min-width: 1184px) 544px, (min-width: 768px) 50vw, 100vw"
                 alt={member.name}
                 class={`w-full h-full object-cover ${member.objectPosition} group-hover:scale-105 transition-transform duration-500`}
                 loading="lazy"

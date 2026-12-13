@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 const photos = [
@@ -11,6 +13,16 @@ const photos = [
   { src: `${base}/photos/galerie-08.jpg`, alt: 'Lucie BEYLOUNEH — HYROX Sandbag' },
   { src: `${base}/photos/galerie-09.jpg`, alt: 'Lucie BEYLOUNEH — HYROX' },
 ];
+
+// Les fichiers vivent dans src/assets/photos : chaque photo est retrouvée par son nom de fichier.
+const assets = import.meta.glob<ImageMetadata>('../assets/photos/*.jpg', { eager: true, import: 'default' });
+const asset = (path: string) => assets[`../assets/photos/${path.split('/').pop()}`];
+
+// Largeurs produites et place occupée à l'écran : vignettes, puis grande photo de droite (bureau).
+const tileWidths = [300, 400, 600, 800];
+const tileSizes = '(min-width: 1184px) 368px, (min-width: 640px) 33vw, 50vw';
+const largeWidths = [600, 840, 1280, 1680];
+const largeSizes = '(min-width: 1184px) 840px, 75vw';
 ---
 
 <section id="galerie" class="py-24 bg-herac-dark">
@@ -25,8 +37,8 @@ const photos = [
     <div class="grid grid-cols-2 gap-2 sm:hidden">
       {photos.map(photo => (
         <div class="aspect-[4/3] group relative overflow-hidden">
-          <img
-            src={photo.src}
+          <Image
+            src={asset(photo.src)} width={600} widths={tileWidths} sizes={tileSizes}
             alt={photo.alt}
             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
             loading="lazy"
@@ -47,8 +59,8 @@ const photos = [
         <div class="col-span-2 grid grid-cols-2 gap-2">
           {photos.slice(0, 4).map(photo => (
             <div class="aspect-[4/3] group relative overflow-hidden">
-              <img
-                src={photo.src}
+              <Image
+                src={asset(photo.src)} width={600} widths={tileWidths} sizes={tileSizes}
                 alt={photo.alt}
                 class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
@@ -61,8 +73,8 @@ const photos = [
 
         <!-- Droite col-span-1 : grande photo, hauteur = bloc gauche (CSS grid stretch) -->
         <div class="col-span-1 relative overflow-hidden group">
-          <img
-            src={photos[4].src}
+          <Image
+            src={asset(photos[4].src)} width={840} widths={largeWidths} sizes={largeSizes}
             alt={photos[4].alt}
             class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
             loading="lazy"
@@ -77,8 +89,8 @@ const photos = [
       <div class="grid grid-cols-3 gap-2">
         {photos.slice(5).map(photo => (
           <div class="aspect-[4/3] group relative overflow-hidden">
-            <img
-              src={photo.src}
+            <Image
+              src={asset(photo.src)} width={600} widths={tileWidths} sizes={tileSizes}
               alt={photo.alt}
               class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
               loading="lazy"
